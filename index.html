@@ -3,9 +3,9 @@
 <title>QCLabs | Research laboratory</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font:16px Arial,sans-serif;color:#111b34;background:#fafbff}header,nav,.logo{display:flex;align-items:center}header{justify-content:space-between;padding:20px 7%;border-bottom:1px solid #dae1f1}nav{gap:3vw}a{color:inherit;text-decoration:none}a:hover{color:#3458ed}.logo{font-size:27px;letter-spacing:-1.4px;font-weight:bold;gap:10px}.btn,button{display:inline-block;background:#244fea;color:white;padding:15px 23px;border-radius:30px;font:bold 15px Arial;border:none;cursor:pointer}.btn:hover,button:hover{background:#132970;color:white}main{position:relative;overflow:hidden;background:linear-gradient(115deg,#fafbff 30%,#dce8ff);padding:9vw 7%;isolation:isolate}canvas{position:absolute;width:58%;height:100%;right:0;top:0;z-index:-1}small{font: bold 12px monospace;letter-spacing:2px;color:#244fea;text-transform:uppercase}h1,h2{font-weight:500;letter-spacing:-.07em;margin:22px 0}h1{font-size:clamp(78px,11vw,190px);line-height:1}h2{font-size:clamp(38px,4vw,72px);margin:12px 0}p{font-size:clamp(18px,1.5vw,24px);line-height:1.5;color:#42516b;margin:10px 0 30px}main p{max-width:22em}section{display:grid;grid-template-columns:38% 1fr;padding:6vw 7%;border-top:1px solid #d7dfee}section:nth-of-type(even){background:#edf2ff}details,label{display:block;padding:18px 0;border-bottom:1px solid #ced6e7}summary{font-size:22px;cursor:pointer}details p{font-size:17px;margin:14px 0}input,select,textarea{display:block;width:100%;padding:12px;margin-top:10px;font:inherit;background:white;border:1px solid #adb9d4;border-radius:6px}button{margin-top:20px}footer{background:#101e42;color:white;padding:30px 7%}footer a{float:right}
-@media(max-width:760px){header{flex-wrap:wrap}nav{order:3;width:100%;justify-content:space-between;margin-top:20px;font-size:14px}section{display:block;padding:45px 7%}main{padding:55px 7% 85vw}canvas{top:auto;bottom:0;width:100%;height:85vw}h1{font-size:23vw}}
+@media(max-width:760px){header{flex-wrap:wrap}nav{flex-wrap:wrap;row-gap:12px;order:3;width:100%;justify-content:space-between;margin-top:20px;font-size:13px;column-gap:6px}section{display:block;padding:45px 7%}main{padding:55px 7% 85vw}canvas{top:auto;bottom:0;width:100%;height:85vw}h1{font-size:23vw}}
 </style>
-<header id="home"><a class="logo" href="#home"><svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="#244fea" stroke-width="4"><circle cx="19" cy="19" r="16"/><circle cx="19" cy="19" r="9"/><path d="M20 20L38 38"/></svg>QCLabs</a><nav><a href="#home">Home</a><a href="#about">About</a><a href="#equipment">Equipment</a><a href="#team">Team</a><a href="#news">News</a></nav><a class="btn" href="#booking">Booking ↗</a></header>
+<header id="home"><a class="logo" href="#home"><svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="#244fea" stroke-width="4"><circle cx="19" cy="19" r="16"/><circle cx="19" cy="19" r="9"/><path d="M20 20L38 38"/></svg>QCLabs</a><nav><a href="#home">Home</a><a href="#about">About</a><a href="#equipment">Equipment</a><a href="#team">Team</a><a href="#news">News</a><a href="#enquiry">Enquiry</a></nav><a class="btn" href="#booking">Booking ↗</a></header>
 <main><small>● &nbsp; Research laboratory</small><h1>QCLabs</h1><p>Explore laboratory equipment and plan your next research session.</p><a class="btn" href="#equipment">Explore equipment &nbsp; ↓</a><canvas width="1600" height="1400" aria-hidden="true"></canvas></main>
 <section id="about"><div><small>01 / Overview</small><h2>About QCLabs</h2></div><p>Planning an experiment? Compare instruments by what they measure, then prepare a booking request with your preferred date and project details.</p></section>
 <section id="equipment"><div><small>02 / Sample catalogue</small><h2>Equipment</h2></div><div>
@@ -15,6 +15,17 @@
 <section id="team"><div><small>03 / People</small><h2>Team</h2></div><p>Team profiles and contact details are coming soon.</p></section>
 <section id="news"><div><small>04 / Updates</small><h2>News</h2></div><div><h3>QCLabs website preview</h3><p>Explore the sample catalogue and try the booking planner. Live reservations are coming soon.</p></div></section>
 <section id="booking"><div><small>05 / Plan a visit</small><h2>Booking</h2></div><form><p>Prepare a draft to copy. This preview does not send requests or reserve equipment.</p><label>Equipment<select id="instrument"></select></label><label>Preferred date<input required type="date" id="day"></label><label>Project details<textarea required id="project"></textarea></label><button>Prepare request →</button><div id="result" hidden><label>Booking draft<textarea readonly rows="5" id="draft"></textarea></label><button type="button" id="copy">Copy draft</button></div></form></section>
+<section id="enquiry">
+<div><small>06 / Contact</small><h2>Enquiry</h2></div>
+<form id="contact">
+<p>Have a question about QCLabs? Prepare an email below. Review and send it in your email app, or contact pradeep.kumar@unisq.edu.au directly.</p>
+<label>Your name<input name="sender" autocomplete="name" maxlength="100" required pattern=".*\S.*"></label>
+<label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+<label>Topic<select name="topic"><option>General enquiry</option><option>Equipment</option><option>Booking</option><option>Research collaboration</option></select></label>
+<label>Message<textarea name="message" rows="5" maxlength="1200" required></textarea></label>
+<button>Open email draft ↗</button>
+<div id="fallback" hidden><label>If your email app didn’t open, copy your enquiry here.<textarea id="messageCopy" readonly rows="6"></textarea></label></div>
+</form></section>
 <footer>© QCLabs <a href="#home">Back to top ↑</a></footer>
 <script>
 const c=document.querySelector('canvas'),ctx=c.getContext('2d')
@@ -45,4 +56,25 @@ document.querySelector('form').onsubmit=e=>{
  result.hidden=false;copy.textContent='Copy draft';draft.focus()
 }
 copy.onclick=async()=>{draft.select();try{await navigator.clipboard.writeText(draft.value);copy.textContent='Copied'}catch{copy.textContent='Use Ctrl/Cmd + C'}}
+
+const contactForm=document.getElementById('contact')
+const recipient='pradeep.kumar@unisq.edu.au'
+contactForm.oninput=()=>{
+ contactForm.elements.message.setCustomValidity('')
+ document.getElementById('fallback').hidden=true
+}
+contactForm.onsubmit=event=>{
+ event.preventDefault()
+ const fields=contactForm.elements
+ if(!fields.message.value.trim()){
+   fields.message.setCustomValidity('Please enter a message.')
+   fields.message.reportValidity()
+   return
+ }
+ const subject='QCLabs – '+fields.topic.value
+ const body=[fields.message.value.trim(),'',fields.sender.value.trim(),fields.email.value].join('\n')
+ document.getElementById('messageCopy').value=subject+'\n\n'+body
+ document.getElementById('fallback').hidden=false
+ location.href='mailto:'+recipient+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)
+}
 </script></html>
